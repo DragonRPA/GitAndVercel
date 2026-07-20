@@ -6,8 +6,16 @@ import { listVercelProjects, listVercelDeployments, triggerVercelDeployment, Ver
 
 export const Dashboard = () => {
   // Credentials & Tokens
-  const [gitToken, setGitToken] = useState(getSecret('gitToken') || '');
-  const [vercelToken, setVercelToken] = useState(getSecret('vercelToken') || '');
+  const [gitToken, setGitToken] = useState(
+    getSecret('gitToken') || 
+    (window as any).GIT_TOKEN || 
+    ''
+  );
+  const [vercelToken, setVercelToken] = useState(
+    getSecret('vercelToken') || 
+    (window as any).VERCEL_TOKEN || 
+    ''
+  );
   const [supabaseUrl, setSupabaseUrl] = useState(getSecret('supabaseUrl') || '');
   const [supabaseKey, setSupabaseKey] = useState(getSecret('supabaseKey') || '');
 
